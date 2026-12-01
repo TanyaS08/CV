@@ -4,6 +4,7 @@ project:
   pre-render: Rscript R/render-cv-header.R
   resources:
     - assets/logo.png
+    - assets/interests.png
   render:
     - index.qmd
 
