@@ -37,7 +37,7 @@ jobs:
         run: sudo apt-get update && sudo apt-get install --yes librsvg2-dev
 
       - name: Install R dependencies
-        run: Rscript -e 'install.packages(c("fontawesome", "htmltools", "knitr", "rsvg", "tibble", "yaml"), repos = "https://cloud.r-project.org")'
+        run: Rscript -e 'install.packages(c("fontawesome", "htmltools", "knitr", "rmarkdown", "rsvg", "tibble", "yaml"), repos = "https://cloud.r-project.org")'
 
       - name: Render site
         run: quarto render --to html
