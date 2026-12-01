@@ -37,7 +37,7 @@ jobs:
         run: sudo apt-get update && sudo apt-get install --yes librsvg2-dev
 
       - name: Install R dependencies
-        run: Rscript -e 'install.packages(c("fontawesome", "htmltools", "knitr", "rmarkdown", "rsvg", "tibble", "yaml"), repos = "https://cloud.r-project.org")'
+        run: Rscript -e 'packages <- c("fontawesome", "htmltools", "knitr", "rmarkdown", "rsvg", "tibble", "yaml"); install.packages(packages, repos = Sys.getenv("RSPM")); missing <- packages[!vapply(packages, requireNamespace, logical(1), quietly = TRUE)]; if (length(missing)) stop("Failed to install: ", paste(missing, collapse = ", "))'
 
       - name: Render site
         run: quarto render --to html
