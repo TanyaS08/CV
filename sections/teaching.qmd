@@ -15,7 +15,7 @@ cv_entries(invited , with = "Title", when = "Year",
            what = "Class", where = "Where")
 
 ```
-
+<!--
 \vspace{\baselineskip}
 ## Teaching Materials
 
@@ -34,3 +34,4 @@ cv_entries(materials , with = "Title", when = "Year",
            what = "Content", where = "Where")
 
 ```
+-->
