@@ -175,6 +175,34 @@ cv_entries <- function(data, with, when = NULL, what = NULL,
   description <- get_column(what)
   location <- get_column(where)
   notes <- get_notes(why)
+  if (!is.null(why) && n > 1L) {
+    entry_key <- function(i) {
+      unname(c(title[i], date[i], description[i], location[i]))
+    }
+
+    representatives <- integer()
+    for (i in seq_len(n)) {
+      group <- which(vapply(
+        representatives,
+        function(j) identical(entry_key(i), entry_key(j)),
+        logical(1)
+      ))
+      if (length(group) > 0L) {
+        representative <- representatives[[group[[1]]]]
+        notes[[representative]] <- c(notes[[representative]], notes[[i]])
+      } else {
+        representatives <- c(representatives, i)
+      }
+    }
+
+    title <- title[representatives]
+    date <- date[representatives]
+    description <- description[representatives]
+    location <- location[representatives]
+    notes <- notes[representatives]
+    n <- length(representatives)
+  }
+
   is_latex <- knitr::is_latex_output()
   format_value <- function(value) {
     if (is_latex) {
